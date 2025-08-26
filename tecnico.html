@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela do Tecnico</title>
+    <link rel="stylesheet" href="estilo_css/tecnico.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="main-container">
+        
+        <header class="header-profile">
+            <div>
+                <h1> <span class="athlete-name" id="athlete-name">Jogos Estudantis</span></h1>
+                <p>Bem-vindo(a) de volta!</p>
+            </div>
+        </header>
+
+        <!-- Navegação entre Classificação, Resultados, Eventos, Cadastro e Esportes -->
+        <nav class="nav-tabs">
+            <button id="tab-classificacao" class="tab-button active">
+                Classificação
+            </button>
+            <button id="tab-resultados" class="tab-button inactive">
+                Resultados
+            </button>
+            <button id="tab-eventos" class="tab-button inactive">
+                Eventos
+            </button>
+            <button id="tab-cadastro" class="tab-button inactive">
+                Cadastro
+            </button>
+            <button id="tab-esportes" class="tab-button inactive"> <!-- NOVO BOTÃO DE ABA -->
+                Esportes
+            </button>
+        </nav>
+
+        <!-- Conteúdo principal: Classificação (visível por padrão) -->
+        <section id="content-classificacao" class="tab-content active">
+            <h2 class="section-title">Classificação do Campeonato</h2>
+            <div id="loading-classificacao" class="loading-indicator">Carregando classificação...</div>
+            <div id="tabelas-container" class="tabelas-container">
+                <!-- As tabelas de classificação por grupo serão injetadas aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Conteúdo principal: Resultados (oculto por padrão) -->
+        <section id="content-resultados" class="tab-content">
+            <h2 class="section-title">Resultados dos Jogos</h2>
+            <div id="loading-resultados" class="loading-indicator">Carregando resultados...</div>
+            <div id="resultados-list" class="resultados-list">
+                <!-- Resultados dos jogos serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Conteúdo principal: Eventos (oculto por padrão) -->
+        <section id="content-eventos" class="tab-content">
+            <h2 class="section-title">Próximos Eventos</h2>
+            <div id="loading-eventos" class="loading-indicator">Carregando eventos...</div>
+            <div id="eventos-list" class="eventos-list">
+                <!-- Eventos serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Seção de Conteúdo: Cadastro de Atletas e Equipes (oculto por padrão) -->
+        <section id="content-cadastro" class="tab-content">
+            <h2 class="section-title">Cadastro</h2>
+            <div class="cadastro-form-section">
+                <!-- Formulário de Cadastro de Atleta/Usuário -->
+                <div class="cadastro-form">
+                    <h3>Cadastrar Novo Usuário (Apenas Atleta)</h3>
+                    <form id="form-cadastro-usuario">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" placeholder="Nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="apelido">Apelido</label>
+                            <input type="text" id="apelido" placeholder="Apelido" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefone">Telefone</label>
+                            <input type="text" id="telefone" placeholder="(XX) XXXXX-XXXX" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="email@exemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="senha">Senha</label>
+                            <input type="password" id="senha" placeholder="********" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="matricula">Matrícula</label>
+                            <input type="text" id="matricula" placeholder="Número de matrícula" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="curso-select-usuario">Curso</label>
+                            <select id="curso-select-usuario" required>
+                                <option value="" disabled selected>Selecione um curso</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo-select-usuario">Tipo de Usuário</label>
+                            <select id="tipo-select-usuario" required>
+                                <option value="ATLETA" selected>Atleta</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="btn-cadastrar-usuario" class="form-button">Cadastrar Usuário</button>
+                    </form>
+                </div>
+
+                <div class="form-separator"></div> <!-- Separador visual -->
+
+                <!-- Seu Formulário de Cadastro de Equipe -->
+                <div class="cadastro-form">
+                    <h3>Cadastrar Nova Equipe</h3>
+                    <form id="form-cadastro-equipe">
+                        <div class="form-group">
+                            <label for="nome-equipe">Nome da Equipe</label>
+                            <input type="text" id="nome-equipe" placeholder="Nome da Equipe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-tecnico">Técnico da Equipe</label>
+                            <select id="select-tecnico" required>
+                                <option value="" disabled selected>Selecione um técnico</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="curso-equipe">Curso do Técnico</label>
+                            <input type="text" id="curso-equipe" placeholder="Curso será preenchido automaticamente" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-esporte-equipe">Esporte</label> <!-- ID ajustado para clareza -->
+                            <select id="select-esporte-equipe" required>
+                                <option value="" disabled selected>Selecione um esporte</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-atletas">Atletas (selecione múltiplos com CTRL/CMD)</label>
+                            <select id="select-atletas" multiple required>
+                                <option value="" disabled>Nenhum atleta disponível para este curso</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="form-button">Cadastrar Equipe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO DE CONTEÚDO: Esportes (oculta por padrão) -->
+        <section id="content-esportes" class="tab-content">
+            <h2 class="section-title">Lista de Esportes</h2>
+            <div id="loading-esportes" class="loading-indicator">Carregando esportes...</div>
+            <div id="esportes-lista-container" class="esportes-lista-container">
+                <!-- A lista de esportes será injetada aqui pelo JavaScript -->
+            </div>
+        </section>
+
+    </div>
+
+    <script src="java_script/tecnico.js"> </script>
+</body>
+</html>

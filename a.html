@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela do Arbitro</title>
+    <link rel="stylesheet" href="estilo_css/a.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="main-container">
+        <!-- Cabeçalho do perfil da atleta -->
+        <header class="header-profile">
+            <div>
+                <h1><span class="athlete-name" id="athlete-name">Jogos Estudantis</span></h1>
+                <p>Bem-vindo de volta!</p>
+            </div>
+        </header>
+
+        <!-- Navegação entre Classificação, Resultados, Eventos, Esportes e Gerenciamento de Torneio -->
+        <nav class="nav-tabs">
+            <button id="tab-classificacao" class="tab-button active">
+                Classificação
+            </button>
+            <button id="tab-resultados" class="tab-button inactive">
+                Resultados
+            </button>
+            <button id="tab-eventos" class="tab-button inactive">
+                Eventos
+            </button>
+            <button id="tab-esportes" class="tab-button inactive"> <!-- NOVA ABA: Esportes -->
+                Esportes
+            </button>
+            <button id="tab-gerenciamento" class="tab-button inactive">
+                Gerenciamento de Torneio
+            </button>
+        </nav>
+
+        <!-- Caixa de Mensagens -->
+        <div id="message-box"></div>
+
+        <!-- Conteúdo principal: Classificação (visível por padrão) -->
+        <section id="content-classificacao" class="tab-content active">
+            <h2 class="section-title">Classificação do Campeonato</h2>
+            <div id="loading-classificacao" class="loading-indicator">Carregando classificação...</div>
+            <div id="tabelas-container" class="tabelas-container">
+                <!-- As tabelas de classificação por grupo serão injetadas aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Conteúdo principal: Resultados (oculto por padrão) -->
+        <section id="content-resultados" class="tab-content">
+            <h2 class="section-title">Resultados dos Jogos</h2>
+            <div id="loading-resultados" class="loading-indicator">Carregando resultados...</div>
+            <div id="resultados-list" class="resultados-list">
+                <!-- Resultados dos jogos serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Conteúdo principal: Eventos (oculto por padrão) -->
+        <section id="content-eventos" class="tab-content">
+            <h2 class="section-title">Próximos Eventos</h2>
+            <div id="loading-eventos" class="loading-indicator">Carregando eventos...</div>
+            <div id="eventos-list" class="eventos-list">
+                <!-- Eventos serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- NOVA SEÇÃO DE CONTEÚDO: Esportes -->
+        <section id="content-esportes" class="tab-content">
+            <h2 class="section-title">Lista de Esportes</h2>
+            <div id="loading-esportes" class="loading-indicator">Carregando esportes...</div>
+            <div id="esportes-lista-container" class="esportes-lista-container">
+                <!-- A lista de esportes será injetada aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Seção de Conteúdo: Gerenciamento de Torneio -->
+        <section id="content-gerenciamento" class="tab-content">
+            <h2 class="section-title">Gerenciamento de Torneio</h2>
+            <div class="gerenciamento-torneio-section">
+
+                <!-- Gerar Jogos da Fase de Grupos -->
+                <div class="gerenciamento-card">
+                    <h3>Gerar Jogos da Fase de Grupos</h3>
+                    <div class="form-group">
+                        <label for="eventoId-jogos-grupos">ID do Evento</label>
+                        <select id="eventoId-jogos-grupos" required>
+                            <option value="">Selecione um Evento</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-gerar-jogos-grupos" class="form-button">Gerar Jogos</button>
+                    </div>
+                </div>
+                <div class="form-separator"></div> <!-- Separador visual -->
+
+
+                <!-- Gerenciar Grupos -->
+                <div class="gerenciamento-card">
+                    <h3>Grupos</h3>
+                    <div class="form-group">
+                        <label for="eventoId-grupos">ID do Evento</label>
+                        <select id="eventoId-grupos" required>
+                            <option value="">Selecione um Evento</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-gerar-grupos" class="form-button">Gerar Grupos</button>
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 1.5rem;">
+                        <label for="grupoId">ID do Grupo</label>
+                        <input type="number" id="grupoId" placeholder="ID do Grupo (ex: 1)">
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-buscar-grupo" class="form-button">Buscar Grupo</button>
+                        <button id="btn-listar-grupos" class="form-button">Listar Grupos</button>
+                        <button id="btn-apagar-grupo" class="form-button">Apagar Grupo</button>
+                    </div>
+                    <div id="grupo-detalhes" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- Gerenciar Jogos -->
+                <div class="gerenciamento-card">
+                    <h3>Jogos</h3>
+                    <div class="form-group">
+                        <label for="jogoId-busca">ID do Jogo</label>
+                        <input type="number" id="jogoId-busca" placeholder="ID do Jogo (ex: 1)">
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-buscar-jogo" class="form-button">Buscar Jogo</button>
+                        <button id="btn-listar-jogos" class="form-button">Listar Todos os Jogos</button>
+                        <button id="btn-apagar-jogo" class="form-button">Apagar Jogo</button>
+                    </div>
+                    <div id="jogo-detalhes" style="margin-top: 1rem;"></div>
+
+                    <div class="form-separator"></div>
+
+                    <h4>Registrar Resultado do Jogo</h4>
+                    <div class="form-group">
+                        <label for="jogoId-resultado">ID do Jogo</label>
+                        <input type="number" id="jogoId-resultado" placeholder="ID do Jogo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="placarEquipe1-resultado">Placar Equipe 1</label>
+                        <input type="number" id="placarEquipe1-resultado" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="placarEquipe2-resultado">Placar Equipe 2</label>
+                        <input type="number" id="placarEquipe2-resultado" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dataJogo-resultado">Data do Jogo</label>
+                        <input type="date" id="dataJogo-resultado" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="horarioJogo-resultado">Horário do Jogo</label>
+                        <input type="time" id="horarioJogo-resultado" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="checkbox" id="woA-resultado">
+                        <label for="woA-resultado" style="display: inline-block; margin-left: 0.5rem;">WO Equipe A</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="checkbox" id="woB-resultado">
+                        <label for="woB-resultado" style="display: inline-block; margin-left: 0.5rem;">WO Equipe B</label>
+                    </div>
+                    <div class="form-group">
+                        <input type="checkbox" id="finalizado-resultado">
+                        <label for="finalizado-resultado" style="display: inline-block; margin-left: 0.5rem;">Finalizado</label>
+                    </div>
+                    <button id="btn-registrar-resultado" class="form-button">Registrar Resultado</button>
+                </div>
+
+                <!-- Gerenciar Fases Eliminatórias -->
+                <div class="gerenciamento-card">
+                    <h3>Fases Eliminatórias</h3>
+                    <div class="form-group">
+                        <label for="eventoId-eliminatoria">ID do Evento</label>
+                        <select id="eventoId-eliminatoria" required>
+                            <option value="">Selecione um Evento</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-gerar-fase-eliminatoria" class="form-button">Gerar Fase Eliminatória</button>
+                    </div>
+
+                    <div class="form-separator"></div>
+
+                    <h4>Semifinais</h4>
+                    <div class="form-group">
+                        <label for="eventoId-semifinal">ID do Evento</label>
+                        <select id="eventoId-semifinal" required>
+                            <option value="">Selecione um Evento</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-gerar-semifinal-cheia" class="form-button">Gerar Semifinal (Chave Cheia)</button>
+                        <button id="btn-gerar-semifinal-nao-cheia" class="form-button">Gerar Semifinal (Chave Não Cheia)</button>
+                    </div>
+
+                    <div class="form-separator"></div>
+
+                    <h4>Final</h4>
+                    <div class="form-group">
+                        <label for="eventoId-final">ID do Evento</label>
+                        <select id="eventoId-final" required>
+                            <option value="">Selecione um Evento</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-gerar-final" class="form-button">Gerar Final</button>
+                    </div>
+
+                    <div class="form-separator"></div>
+
+                    <h4>Vencedor do Torneio</h4>
+                    <div class="form-group">
+                        <label for="eventoId-vencedor">ID do Evento</label>
+                        <select id="eventoId-vencedor" required>
+                            <option value="">Selecione um Evento</option>
+                        </select>
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-obter-vencedor" class="form-button">Obter Vencedor</button>
+                    </div>
+                    <div id="vencedor-torneio" style="display: none;"></div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <script type="module" src="java_script/a.js"> </script>
+</body>
+</html>

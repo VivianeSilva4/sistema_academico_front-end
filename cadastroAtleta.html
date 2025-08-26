@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="estilo_css/cadastro.css">
+    <link rel="stylesheet" href="estilo_css/cadastro.css">
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <div class="container">
+        <div class="item">
+            <h2>Cadastro do atleta</h2>
+            <form class="caixa" action=""> 
+                <div class="um">
+                    <input type="text" name="nome" id="nome" placeholder="Nome completo" required>
+                </div>
+                <div class="dois">
+                    <input type="text" name="apelido" id="apelido" placeholder="Apelido">
+                    <input type="text" name="telefone" id="telefone" placeholder="Telefone" required>
+                </div>
+                <div class="um">
+                    <input type="email" name="email" id="email" placeholder="E-mail" required>
+                </div>
+                <div class="dois">
+                    <input type="text" name="matricula" id="matricula" placeholder="Matricula" required>  
+                    <select id="curso-select" name="idCurso">
+                    <option value="">Informe seu curso</option>
+                    </select>
+                </div>
+                <div class="dois">
+                    <input type="password" name="senha" id="senha" placeholder="Senha" required>
+                    <select id="tipo-select" nome="id">
+                        <option value="Atleta" selected> Atleta </option>
+                    </select>
+                </div>
+                <div class="butao"><button Type="submit" id="bnt">Enviar</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="java_script/header.js"> </script>
+    <script src="java_script/cadastro.js"> </script>
+</body>
+</html>

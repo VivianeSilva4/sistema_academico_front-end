@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciamento de Torneios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="estilo_css/arbitro.css"> 
+    <style>
+        
+    </style>
+</head>
+<body class="bg-gray-100 p-4 min-h-screen flex items-center justify-center">
+
+    <div class="container">
+        <header class="main-header">
+            <h1>Interface de Gerenciamento de Torneios</h1>
+            <p>Acesso centralizado a todas as operações de gerenciamento de um torneio.</p>
+        </header>
+
+        <div id="message-box" class="message-box"></div>
+
+        <div class="card">
+            <h2>⚽ Gerenciamento de Fases de Grupos</h2>
+            <div class="form-group">
+                <label for="eventoId-grupos" class="form-label">Selecione o Evento:</label>
+                <select id="eventoId-grupos" class="form-select">
+                    <option value="">Carregando Eventos...</option>
+                </select>
+                <button id="btn-gerar-grupos" class="btn btn-green">Gerar Grupos</button>
+            </div>
+            <hr>
+            <div class="form-group">
+                <label for="grupoId" class="form-label">ID do Grupo:</label>
+                <input type="number" id="grupoId" placeholder="Ex: 456" class="form-input">
+                <button id="btn-buscar-grupo" class="btn btn-blue">Buscar Grupo</button>
+                <button id="btn-listar-grupos" class="btn btn-gray">Listar Todos os Grupos</button>
+                <button id="btn-apagar-grupo" class="btn btn-red">Apagar Grupo</button>
+                <div id="grupo-detalhes" class="info-details"></div>
+            </div>
+        </div>
+        <div id="message-box" class="message-box"></div>
+        <div class="card">
+            <h2>🎮 Gerenciamento de Jogos</h2>
+            
+            <div class="mb-4">
+                <label for="jogoId-busca" class="form-label">ID do Jogo:</label>
+                <input type="number" id="jogoId-busca" placeholder="Ex: 789" class="form-input">
+                <button id="btn-buscar-jogo" class="btn btn-blue">Buscar Jogo</button>
+                <button id="btn-listar-jogos" class="btn btn-gray">Listar Todos os Jogos</button>
+                <button id="btn-apagar-jogo" class="btn btn-red">Apagar Jogo</button>
+                <div id="jogo-detalhes" class="info-details"></div>
+            </div>
+            <hr>
+            <div class="mb-4">
+                <p class="text-support">Consulte os IDs dos jogos em "Listar jogos":</p>
+                <label class="form-label">Registrar Resultado:</label>
+            
+                <input type="number" id="jogoId-resultado" placeholder="ID do Jogo" class="form-input mb-2">
+                <input type="number" id="placarEquipe1-resultado" placeholder="Placar Equipe A" class="form-input mb-2">
+                <input type="number" id="placarEquipe2-resultado" placeholder="Placar Equipe B" class="form-input mb-2">
+                <input type="date" id="dataJogo-resultado" class="form-input mb-2" required>
+                <input type="time" id="horarioJogo-resultado" class="form-input mb-2" required>
+                <div class="mb-4 flex items-center">
+                    <input type="checkbox" id="woA-resultado" class="mr-2 leading-tight">
+                    <label for="woA-resultado" class="text-sm text-gray-700">WO Equipe A</label>
+                </div>
+                <div class="mb-4 flex items-center">
+                    <input type="checkbox" id="woB-resultado" class="mr-2 leading-tight">
+                    <label for="woB-resultado" class="text-sm text-gray-700">WO Equipe B</label>
+                </div>
+                <div class="mb-4 flex items-center">
+                    <input type="checkbox" id="finalizado-resultado" class="mr-2 leading-tight">
+                    <label for="finalizado-resultado" class="text-sm text-gray-700">Jogo Finalizado</label>
+                </div>
+                
+                <button id="btn-registrar-resultado" class="btn btn-purple">Registrar Resultado</button>
+            </div>
+        </div>
+        <div id="message-box" class="message-box"></div>
+        <div class="card">
+            <h2>🏆 Gerenciamento de Fases Eliminatórias</h2>
+            <div class="mb-4">
+                <label for="eventoId-eliminatoria" class="form-label">Selecione o Evento:</label>
+                <select id="eventoId-eliminatoria" class="form-select">
+                    <option value="">Carregando Eventos...</option>
+                </select>
+                <button id="btn-gerar-fase-eliminatoria" class="btn btn-green">Gerar Chave de Eliminação</button>
+            </div>
+            <hr>
+            <div class="mb-4">
+                <label for="eventoId-semifinal" class="form-label">Selecione o Evento para Semifinais:</label>
+                <select id="eventoId-semifinal" class="form-select">
+                    <option value="">Carregando Eventos...</option>
+                </select>
+                <button id="btn-gerar-semifinal-cheia" class="btn btn-blue">Gerar Semifinal (Chave Completa)</button>
+                <button id="btn-gerar-semifinal-nao-cheia" class="btn btn-gray">Gerar Semifinal (Chave Incompleta)</button>
+            </div>
+            <hr>
+            <div class="mb-4">
+                <label for="eventoId-final" class="form-label">Selecione o Evento para a Final:</label>
+                <select id="eventoId-final" class="form-select">
+                    <option value="">Carregando Eventos...</option>
+                </select>
+                <button id="btn-gerar-final" class="btn btn-blue">Gerar Final</button>
+            </div>
+            <hr>
+            <div class="mb-4">
+                <label for="eventoId-vencedor" class="form-label">Selecione o Evento para Obter o Vencedor:</label>
+                <select id="eventoId-vencedor" class="form-select">
+                    <option value="">Carregando Eventos...</option>
+                </select>
+                <button id="btn-obter-vencedor" class="btn btn-purple">Obter Vencedor</button>
+                <div id="vencedor-torneio" class="info-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="java_script/arbitro.js">
+        
+    </script>
+</body>
+</html>

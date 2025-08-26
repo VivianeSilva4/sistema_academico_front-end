@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela do Atleta</title>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Cor de fundo suave */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem; /* p-4 */
+            margin: 0;
+        }
+
+        /* Scrollbar Styles */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0; /* bg-slate-200 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8; /* bg-slate-400 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* bg-slate-600 */
+        }
+
+        /* Main Container */
+        .main-container {
+            background-color: #fff;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* shadow-lg */
+            padding: 1.5rem; /* p-6 */
+            max-width: 56rem; /* max-w-4xl */
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (min-width: 768px) {
+            .main-container {
+                padding: 2rem; /* md:p-8 */
+            }
+        }
+
+        /* Header */
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem; /* space-x-4 */
+            margin-bottom: 1.5rem; /* mb-6 */
+            padding-bottom: 1rem; /* pb-4 */
+            border-bottom: 1px solid #e2e8f0; /* border-b border-gray-200 */
+        }
+        .header-profile img {
+            width: 4rem; /* w-16 */
+            height: 4rem; /* h-16 */
+            border-radius: 9999px; /* rounded-full */
+            object-fit: cover;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* shadow-md */
+        }
+        .header-profile h1 {
+            font-size: 1.5rem; /* text-2xl */
+            font-weight: 700; /* font-bold */
+            color: #2d3748; /* text-gray-800 */
+        }
+        @media (min-width: 768px) {
+            .header-profile h1 {
+                font-size: 1.875rem; /* md:text-3xl */
+            }
+        }
+        .header-profile .athlete-name {
+            color: #7c3aed; /* text-purple-600 */
+        }
+        .header-profile p {
+            color: #4a5568; /* text-gray-600 */
+            font-size: 0.875rem; /* text-sm */
+        }
+        @media (min-width: 768px) {
+            .header-profile p {
+                font-size: 1rem; /* md:text-base */
+            }
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 1rem; /* space-x-4 */
+            margin-bottom: 1.5rem; /* mb-6 */
+            justify-content: center;
+        }
+        .tab-button {
+            padding: 0.5rem 1.25rem; /* px-5 py-2 */
+            border-radius: 0.5rem; /* rounded-lg */
+            font-weight: 500; /* font-medium */
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* shadow-md */
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+            border: none;
+            cursor: pointer;
+            outline: none;
+        }
+        .tab-button.active {
+            background-color: #7c3aed; /* bg-purple-600 */
+            color: #fff; /* text-white */
+        }
+        .tab-button.active:hover {
+            background-color: #6d28d9; /* hover:bg-purple-700 */
+        }
+        .tab-button.inactive {
+            background-color: #e2e8f0; /* bg-gray-200 */
+            color: #2d3748; /* text-gray-800 */
+        }
+        .tab-button.inactive:hover {
+            background-color: #cbd5e0; /* hover:bg-gray-300 */
+        }
+        .tab-button:focus {
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.5); /* focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 */
+        }
+
+        /* Tab Content Sections */
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            color: #2d3748; /* text-gray-800 */
+            margin-bottom: 1rem; /* mb-4 */
+            padding-bottom: 0.5rem; /* pb-2 */
+            border-bottom: 1px solid #e2e8f0; /* border-b */
+        }
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 1.5rem; /* md:text-2xl */
+            }
+        }
+
+        /* Loading Indicator */
+        .loading-indicator {
+            text-align: center;
+            color: #4a5568; /* text-gray-600 */
+            padding: 1.5rem 0; /* py-6 */
+        }
+
+        /* Tables Container */
+        .tabelas-container {
+            margin-top: 1.5rem; /* space-y-6 */
+        }
+
+        /* Tabela Grupo Card (Wrapper for each classification table) */
+        .tabela-grupo-card {
+            background-color: #fff;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* shadow-lg */
+            padding: 1.5rem; /* p-6 */
+            margin-bottom: 1.5rem; /* mb-6 */
+        }
+        .tabela-grupo-card h2 {
+            font-size: 1.25rem; /* text-xl */
+            font-weight: 600; /* font-semibold */
+            color: #2d3748; /* text-gray-800 */
+            margin-bottom: 1rem; /* mb-4 */
+            padding-bottom: 0.5rem; /* pb-2 */
+            border-bottom: 1px solid #e2e8f0; /* border-b */
+        }
+        @media (min-width: 768px) {
+            .tabela-grupo-card h2 {
+                font-size: 1.5rem; /* md:text-2xl */
+            }
+        }
+
+        /* Classification Table */
+        .classificacao-table {
+            width: 100%; /* min-w-full */
+            border-collapse: collapse;
+            background-color: #f7fafc; /* bg-gray-50 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* shadow-sm */
+            overflow: hidden; /* Ensures rounded corners apply to content */
+        }
+        .classificacao-table thead {
+            background-color: #edf2f7; /* bg-gray-100 */
+        }
+        .classificacao-table th {
+            padding: 0.75rem 1rem; /* px-4 py-3 */
+            text-align: left;
+            font-size: 0.75rem; /* text-xs */
+            font-weight: 500; /* font-medium */
+            color: #718096; /* text-gray-500 */
+            text-transform: uppercase;
+            letter-spacing: 0.05em; /* tracking-wider */
+        }
+        .classificacao-table tbody tr {
+            background-color: #fff;
+            border-top: 1px solid #e2e8f0; /* divide-y divide-gray-200 */
+        }
+        .classificacao-table tbody tr:first-child {
+            border-top: none;
+        }
+        .classificacao-table td {
+            padding: 1rem; /* px-4 py-4 */
+            white-space: nowrap;
+            font-size: 0.875rem; /* text-sm */
+            color: #2d3748; /* text-gray-800 */
+        }
+        .classificacao-table .posicao-th, .classificacao-table .th-small {
+            text-align: center;
+        }
+        .classificacao-table .td-small {
+            width: 60px; /* Largura fixa para colunas pequenas */
+            text-align: center;
+        }
+
+        /* Error Message */
+        .error-message {
+            color: #ef4444; /* text-red-600 */
+            font-weight: 500; /* font-medium */
+            text-align: center;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Results List */
+        .resultados-list {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; /* space-y-4 */
+        }
+
+        .result-item {
+            background-color: #f7fafc; /* bg-gray-50 */
+            padding: 1rem; /* p-4 */
+            border-radius: 0.5rem; /* rounded-lg */
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); /* shadow-sm */
+        }
+        .result-item-date {
+            font-size: 0.875rem; /* text-sm */
+            color: #718096; /* text-gray-500 */
+            margin-bottom: 0.25rem; /* mb-1 */
+        }
+        .result-item-fase { /* Novo estilo para a fase */
+            font-size: 0.875rem;
+            color: #6b7280; /* text-gray-500 */
+            margin-top: 0.25rem;
+            margin-bottom: 0.5rem;
+            text-transform: capitalize; /* Capitaliza a primeira letra */
+        }
+        .result-item-score {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 500; /* font-medium */
+            color: #2d3748; /* text-gray-900 */
+        }
+        .result-item-score .score-highlight {
+            color: #7c3aed; /* text-purple-600 */
+        }
+        .result-item-score .score-loss {
+            color: #ef4444; /* text-red-600 */
+        }
+        .result-item-score .score-draw {
+            color: #3b82f6; /* text-blue-600 */
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem; /* px-2.5 py-0.5 */
+            border-radius: 9999px; /* rounded-full */
+            font-size: 0.75rem; /* text-xs */
+            font-weight: 500; /* font-medium */
+            margin-top: 0.5rem; /* mt-2 */
+        }
+        .status-badge.finished {
+            background-color: #d1fae5; /* bg-green-100 */
+            color: #065f46; /* text-green-800 */
+        }
+        .status-badge.scheduled {
+            background-color: #fefcbf; /* bg-yellow-100 */
+            color: #b45309; /* text-yellow-800 */
+        }
+
+        /* Eventos List Styles */
+        .eventos-list {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .event-item {
+            background-color: #eef2ff; /* Um azul claro suave, ex: bg-indigo-50 */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #6366f1; /* Cor de destaque, ex: indigo-500 */
+        }
+        .event-item-name {
+            font-size: 1.125rem; /* text-lg */
+            font-weight: 600; /* font-semibold */
+            color: #1e293b; /* text-slate-800 */
+            margin-bottom: 0.5rem;
+        }
+        .event-item-detail {
+            font-size: 0.875rem; /* text-sm */
+            color: #475569; /* text-slate-600 */
+            margin-bottom: 0.25rem;
+        }
+        .event-item-detail strong {
+            color: #334155; /* text-slate-700 */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <div class="main-container">
+        <!-- Cabeçalho do perfil da atleta -->
+        <header class="header-profile">
+            <div>
+                <h1> <span class="athlete-name" id="athlete-name">Jogos Estudantis</span></h1>
+                <p>Bem-vindo(a)!</p>
+            </div>
+        </header>
+
+        <!-- Navegação entre Classificação, Resultados e Eventos -->
+        <nav class="nav-tabs">
+            <button id="tab-classificacao" class="tab-button active">
+                Classificação
+            </button>
+            <button id="tab-resultados" class="tab-button inactive">
+                Resultados
+            </button>
+            <button id="tab-eventos" class="tab-button inactive">
+                Eventos
+            </button>
+        </nav>
+
+        <!-- Conteúdo principal: Classificação (visível por padrão) -->
+        <section id="content-classificacao" class="tab-content active">
+            <h2 class="section-title">Classificação do Campeonato</h2>
+            <div id="loading-classificacao" class="loading-indicator">Carregando classificação...</div>
+            <div id="tabelas-container" class="tabelas-container">
+                <!-- As tabelas de classificação por grupo serão injetadas aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Conteúdo principal: Resultados (oculto por padrão) -->
+        <section id="content-resultados" class="tab-content">
+            <h2 class="section-title">Resultados dos Jogos</h2>
+            <div id="loading-resultados" class="loading-indicator">Carregando resultados...</div>
+            <div id="resultados-list" class="resultados-list">
+                <!-- Resultados dos jogos serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+
+        <!-- Conteúdo principal: Eventos (oculto por padrão) -->
+        <section id="content-eventos" class="tab-content">
+            <h2 class="section-title">Próximos Eventos</h2>
+            <div id="loading-eventos" class="loading-indicator">Carregando eventos...</div>
+            <div id="eventos-list" class="eventos-list">
+                <!-- Eventos serão injetados aqui pelo JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <script type="module">
+        // Seleciona os botões das abas
+        const tabClassificacao = document.getElementById('tab-classificacao');
+        const tabResultados = document.getElementById('tab-resultados');
+        const tabEventos = document.getElementById('tab-eventos'); // Novo botão da aba Eventos
+
+        // Seleciona os conteúdos das abas
+        const contentClassificacao = document.getElementById('content-classificacao');
+        const contentResultados = document.getElementById('content-resultados');
+        const contentEventos = document.getElementById('content-eventos'); // Nova seção de conteúdo Eventos
+
+        // Variáveis para as APIs
+        const classificacaoAPI_URL = 'http://localhost:8080/api/classificacao/todos';
+        const resultadosAPI_URL = 'http://localhost:8080/v4/api/lista'; 
+        const eventosAPI_URL = 'http://localhost:8080/v6/api/lista'; // Novo endpoint para listar eventos
+
+        const tabelasContainer = document.getElementById('tabelas-container');
+        const resultadosList = document.getElementById('resultados-list');
+        const eventosList = document.getElementById('eventos-list'); // Nova lista de eventos
+
+        const loadingClassificacao = document.getElementById('loading-classificacao');
+        const loadingResultados = document.getElementById('loading-resultados');
+        const loadingEventos = document.getElementById('loading-eventos'); // Novo indicador de carregamento para Eventos
+
+        // Função para mostrar ou esconder o loading
+        function showLoading(element) {
+            if (element) element.style.display = 'block';
+        }
+
+        function hideLoading(element) {
+            if (element) element.style.display = 'none';
+        }
+
+        // Função para buscar e popular as tabelas de classificação
+        async function popularTabelasPorGrupo() {
+            showLoading(loadingClassificacao);
+            tabelasContainer.innerHTML = ''; // Limpa o container antes de carregar novos dados
+            try {
+                const response = await fetch(classificacaoAPI_URL);
+                if (!response.ok) {
+                    throw new Error(`Erro na rede: ${response.statusText}`);
+                }
+
+                const dadosPorGrupo = await response.json();
+
+                for (const [nomeGrupo, dadosClassificacao] of Object.entries(dadosPorGrupo)) {
+                    const tabelaDiv = document.createElement('div');
+                    tabelaDiv.classList.add('tabela-grupo-card');
+
+                    const tituloGrupo = document.createElement('h2');
+                    tituloGrupo.textContent = nomeGrupo;
+                    tabelaDiv.appendChild(tituloGrupo);
+
+                    const tabela = document.createElement('table');
+                    tabela.classList.add('classificacao-table');
+
+                    tabela.innerHTML = `
+                        <thead>
+                            <tr>
+                                <th class="posicao-th">#</th>
+                                <th class="equipe-th">Equipe</th>
+                                <th class="pontos-th">PTS</th>
+                                <th class="th-small">VIT</th>
+                                <th class="th-small">DER</th>
+                                <th class="th-small">EMP</th>
+                                <th class="th-small">SG</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    `;
+                    const tbody = tabela.querySelector('tbody');
+
+                    dadosClassificacao.forEach((item, index) => {
+                        const novaLinha = document.createElement('tr');
+                        novaLinha.innerHTML = `
+                            <td class="posicao-td">${index + 1}</td>
+                            <td class="equipe-td">${item.nomeEquipe}</td>
+                            <td class="pontos-td">${item.pontos}</td>
+                            <td class="td-small">${item.vitorias}</td>
+                            <td class="td-small">${item.derrotas}</td>
+                            <td class="td-small">${item.empates}</td>
+                            <td class="td-small">${item.saldoGols}</td>
+                        `;
+                        tbody.appendChild(novaLinha);
+                    });
+
+                    tabelaDiv.appendChild(tabela);
+                    tabelasContainer.appendChild(tabelaDiv);
+                }
+                hideLoading(loadingClassificacao);
+            } catch (error) {
+                console.error("Erro ao carregar dados da API de classificação:", error);
+                tabelasContainer.innerHTML = `<p class="error-message">Não foi possível carregar a classificação. Por favor, verifique se o seu **backend** está a correr em \`http://localhost:8080\` e se as configurações de **CORS** permitem a comunicação. Erro: ${error.message}</p>`;
+                hideLoading(loadingClassificacao);
+            }
+        }
+
+        // Função para buscar e popular os resultados dos jogos
+        async function popularResultadosDosJogos() {
+            showLoading(loadingResultados);
+            resultadosList.innerHTML = ''; // Limpa a lista antes de carregar novos dados
+            try {
+                const response = await fetch(resultadosAPI_URL);
+                if (!response.ok) {
+                    throw new Error(`Erro na rede: ${response.statusText}`);
+                }
+
+                const jogos = await response.json();
+
+                if (jogos.length === 0) {
+                    resultadosList.innerHTML = `<p class="loading-indicator">Nenhum resultado de jogo disponível.</p>`;
+                } else {
+                    jogos.forEach(jogo => {
+                        // Usando as propriedades que esperamos do JogoResponseDto
+                        const dataJogo = jogo.dataJogo ? new Date(jogo.dataJogo).toLocaleDateString('pt-BR') : 'Data Indefinida';
+                        const horarioJogo = jogo.horarioJogo || 'Hora Indefinida'; 
+                        const faseJogo = jogo.fase || 'Fase Indefinida';
+
+                        const statusText = jogo.finalizado ? 'Finalizado' : 'Agendado';
+                        const statusClass = jogo.finalizado ? 'finished' : 'scheduled';
+                        
+                        const equipeA = jogo.equipeA || 'Time A Desconhecido';
+                        const equipeB = jogo.equipeB || 'Time B Desconhecido';
+                        
+                        const placaA = jogo.placaA !== undefined ? jogo.placaA : '?'; 
+                        const placaB = jogo.placaB !== undefined ? jogo.placaB : '?';
+
+                        let scoreDisplay = `${placaA} x ${placaB}`;
+                        let scoreColorClass = '';
+
+                        // Lógica para colorir o placar (exemplo: vitória, derrota, empate)
+                        if (jogo.finalizado) {
+                            if (placaA > placaB) { 
+                                scoreColorClass = 'score-highlight'; // Time A venceu
+                            } else if (placaA < placaB) { 
+                                scoreColorClass = 'score-loss'; // Time A perdeu
+                            } else {
+                                scoreColorClass = 'score-draw'; // Empate
+                            }
+                        }
+
+                        const resultItem = `
+                            <div class="result-item">
+                                <p class="result-item-date">${dataJogo} - ${horarioJogo}</p>
+                                <p class="result-item-fase">${faseJogo}</p> 
+                                <p class="result-item-score">
+                                    ${equipeA} <span class="${scoreColorClass}">${scoreDisplay}</span> ${equipeB}
+                                </p>
+                                <span class="status-badge ${statusClass}">
+                                    ${statusText}
+                                </span>
+                            </div>
+                        `;
+                        resultadosList.insertAdjacentHTML('beforeend', resultItem);
+                    });
+                }
+                hideLoading(loadingResultados);
+            } catch (error) {
+                console.error("Erro ao carregar dados da API de resultados:", error);
+                resultadosList.innerHTML = `<p class="error-message">Não foi possível carregar os resultados. Por favor, verifique se o seu **backend** está a correr em \`http://localhost:8080\` e se as configurações de **CORS** permitem a comunicação. Erro: ${error.message}</p>`;
+                hideLoading(loadingResultados);
+            }
+        }
+
+        // Nova função para buscar e popular os eventos
+        async function popularEventos() {
+            showLoading(loadingEventos);
+            eventosList.innerHTML = ''; // Limpa a lista antes de carregar novos dados
+            try {
+                const response = await fetch(eventosAPI_URL);
+                if (!response.ok) {
+                    throw new Error(`Erro na rede: ${response.statusText}`);
+                }
+
+                const eventos = await response.json();
+
+                if (eventos.length === 0) {
+                    eventosList.innerHTML = `<p class="loading-indicator">Nenhum evento disponível.</p>`;
+                } else {
+                    eventos.forEach(evento => {
+                        const dataEvento = evento.data ? new Date(evento.data).toLocaleDateString('pt-BR') : 'Data Indefinida';
+                        const horarioEvento = evento.horario || 'Hora Indefinida';
+                        const nivelEvento = evento.nivel || 'Nível Indefinido';
+                        const esporteEvento = evento.esporte || 'Esporte Indefinido';
+
+                        const eventItem = `
+                            <div class="event-item">
+                                <p class="event-item-name">${evento.nome || 'Nome do Evento Indefinido'}</p>
+                                <p class="event-item-detail"><strong>Data:</strong> ${dataEvento}</p>
+                                <p class="event-item-detail"><strong>Horário:</strong> ${horarioEvento}</p>
+                                <p class="event-item-detail"><strong>Nível:</strong> ${nivelEvento}</p>
+                                <p class="event-item-detail"><strong>Esporte:</strong> ${esporteEvento}</p>
+                            </div>
+                        `;
+                        eventosList.insertAdjacentHTML('beforeend', eventItem);
+                    });
+                }
+                hideLoading(loadingEventos);
+            } catch (error) {
+                console.error("Erro ao carregar dados da API de eventos:", error);
+                eventosList.innerHTML = `<p class="error-message">Não foi possível carregar os eventos. Por favor, verifique se o seu **backend** está a correr em \`http://localhost:8080\` e se as configurações de **CORS** permitem a comunicação. Erro: ${error.message}</p>`;
+                hideLoading(loadingEventos);
+            }
+        }
+
+        // Função para mostrar o conteúdo da aba selecionada
+        function showTabContent(tabId) {
+            // Oculta todos os conteúdos das abas e desativa os botões
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+                button.classList.add('inactive');
+            });
+
+            // Mostra o conteúdo da aba específica e ativa o botão
+            if (tabId === 'classificacao') {
+                contentClassificacao.classList.add('active');
+                tabClassificacao.classList.remove('inactive');
+                tabClassificacao.classList.add('active');
+                popularTabelasPorGrupo(); // Chama a função para popular as tabelas
+            } else if (tabId === 'resultados') {
+                contentResultados.classList.add('active');
+                tabResultados.classList.remove('inactive');
+                tabResultados.classList.add('active');
+                popularResultadosDosJogos(); // Chama a função para popular os resultados
+            } else if (tabId === 'eventos') { // Nova lógica para a aba de eventos
+                contentEventos.classList.add('active');
+                tabEventos.classList.remove('inactive');
+                tabEventos.classList.add('active');
+                popularEventos(); // Chama a função para popular os eventos
+            }
+        }
+
+        // Adiciona event listeners aos botões das abas
+        tabClassificacao.addEventListener('click', () => showTabContent('classificacao'));
+        tabResultados.addEventListener('click', () => showTabContent('resultados'));
+        tabEventos.addEventListener('click', () => showTabContent('eventos')); // Novo event listener para a aba Eventos
+
+        // Garante que a aba de Classificação seja mostrada por padrão ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            showTabContent('classificacao');
+        });
+    </script>
+</body>
+</html>
+

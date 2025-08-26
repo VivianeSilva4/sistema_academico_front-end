@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela do Coordenador</title>
+    <link rel="stylesheet" href="estilo_css/coordenador.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen">
+    <div class="main-container">
+        <header class="header-profile">
+            <div>
+                <h1><span class="athlete-name" id="athlete-name">Jogos Estudantis</span></h1>
+                <p>Bem-vindo de volta, Coordenador!</p>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button id="tab-classificacao" class="tab-button active">
+                Classificação
+            </button>
+            <button id="tab-resultados" class="tab-button inactive">
+                Resultados
+            </button>
+            <button id="tab-eventos" class="tab-button inactive">
+                Eventos
+            </button>
+            <button id="tab-cadastro" class="tab-button inactive">
+                Cadastro
+            </button>
+        </nav>
+
+        <section id="content-classificacao" class="tab-content active">
+            <h2 class="section-title">Classificação do Campeonato</h2>
+            <div id="loading-classificacao" class="loading-indicator">Carregando classificação...</div>
+            <div id="tabelas-container" class="tabelas-container">
+            </div>
+        </section>
+
+        <section id="content-resultados" class="tab-content">
+            <h2 class="section-title">Resultados dos Jogos</h2>
+            <div id="loading-resultados" class="loading-indicator">Carregando resultados...</div>
+            <div id="resultados-list" class="resultados-list">
+            </div>
+        </section>
+
+        <section id="content-eventos" class="tab-content">
+            <h2 class="section-title">Próximos Eventos</h2>
+            <div id="loading-eventos" class="loading-indicator">Carregando eventos...</div>
+            <div id="eventos-list" class="eventos-list">
+            </div>
+        </section>
+
+        <section id="content-cadastro" class="tab-content">
+            <h2 class="section-title">Cadastro</h2>
+            <div class="cadastro-form-section">
+                <!-- Formulário para Promover Atleta para Técnico (mantido) -->
+                <div class="cadastro-form">
+                    <h3>Promover Atleta para Técnico</h3>
+                    <form id="form-promover-tecnico">
+                        <div class="form-group">
+                            <label for="select-atleta-para-tecnico">Selecionar Atleta para Promover</label>
+                            <select id="select-atleta-para-tecnico" required>
+                                <option value="" disabled selected>Selecione um atleta</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="id-coordenador-input">ID do Coordenador</label>
+                            <input type="number" id="id-coordenador-input" placeholder="ID do Coordenador (ex: 1)" required>
+                            <small>Para fins de demonstração, insira o ID do coordenador manualmente.</small>
+                        </div>
+                        <button type="submit" id="btn-promover-tecnico" class="form-button">Promover Atleta</button>
+                    </form>
+                </div>
+                
+                <div class="form-separator"></div>
+
+                <!-- Formulário para Cadastrar Curso -->
+                <div class="cadastro-form">
+                    <h3>Cadastrar Novo Curso</h3>
+                    <form id="form-cadastro-curso">
+                        <div class="form-group">
+                            <label for="nome-curso">Nome do Curso</label>
+                            <input type="text" id="nome-curso" placeholder="Nome do Curso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nivel-curso">Nível do Curso</label>
+                            <select id="nivel-curso" required>
+                                <option value="" disabled selected>Selecione o Nível</option>
+                                <option value="INTEGRADO">Integrado</option>
+                                <option value="SUPERIOR">Superior</option>
+                                <option value="TECNICO">Técnico</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-campus">Campus</label>
+                            <select id="select-campus" required>
+                                <option value="" disabled selected>Carregando Campi...</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="btn-cadastrar-curso" class="form-button">Cadastrar Curso</button>
+                    </form>
+                </div>
+
+                <div class="form-separator"></div>
+
+                <!-- Formulário para Cadastrar Campus -->
+                <div class="cadastro-form">
+                    <h3>Cadastrar Novo Campus</h3>
+                    <form id="form-cadastro-campus">
+                        <div class="form-group">
+                            <label for="nome-campus">Nome do Campus</label>
+                            <input type="text" id="nome-campus" placeholder="Nome do Campus" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endereco-campus">Endereço do Campus</label>
+                            <input type="text" id="endereco-campus" placeholder="Endereço do Campus" required>
+                        </div>
+                        <button type="submit" id="btn-cadastrar-campus" class="form-button">Cadastrar Campus</button>
+                    </form>
+                </div>
+
+                <div class="form-separator"></div>
+
+                <!-- NOVO Formulário para Cadastrar Evento -->
+                <div class="cadastro-form">
+                    <h3>Cadastrar Novo Evento</h3>
+                    <form id="form-cadastro-evento">
+                        <div class="form-group">
+                            <label for="nome-evento">Nome do Evento</label>
+                            <input type="text" id="nome-evento" placeholder="Nome do Evento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="data-evento">Data do Evento</label>
+                            <input type="date" id="data-evento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="horario-evento">Horário do Evento</label>
+                            <input type="time" id="horario-evento" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nivel-evento">Nível do Evento</label>
+                            <select id="nivel-evento" required>
+                                <option value="" disabled selected>Selecione o Nível</option>
+                                <option value="INTEGRADO">Integrado</option>
+                                <option value="SUPERIOR">Superior</option>
+                                <option value="TECNICO">Técnico</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="select-esporte">Esporte</label>
+                            <select id="select-esporte" required>
+                                <option value="" disabled selected>Carregando Esportes...</option>
+                            </select>
+                        </div>
+                        <button type="submit" id="btn-cadastrar-evento" class="form-button">Cadastrar Evento</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script type="module" src="java_script/coordenador.js"></script>
+</body>
+</html>

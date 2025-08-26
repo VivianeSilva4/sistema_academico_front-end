@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt_br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos Acadêmicos</title>
+    <link rel="stylesheet" href="estilo_css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Jogos Acadêmicos</h1>
+        <nav>
+            <ul class="menu">
+                <li><a href="cadastroAtleta.html">Cadastrar Atleta</a></li>
+                <li><a href="index.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <form class="form" id="idform">
+            <h2>Login</h2>
+            <div class="um">
+                <label for="login">Usuário</label>
+                <input type="email" name="login" id="login" placeholder="Digite seu e-mail">
+            </div>
+            <div class="um password-container">
+                <label for="senha">Senha</label>
+                <input type="password" name="senha" id="senha" placeholder="Digite sua senha">
+                <span class="toggle-password" id="togglePassword">
+                    <i class="fas fa-eye"></i>
+                </span>
+            </div>
+            <div class="dois">
+                <a href="atualizarSenha.html">Esqueceu a senha?</a>
+            </div>
+            <div class="bnt">
+                <button type="submit" id="bnts">Entrar</button>
+            </div>
+            <p id="erro" class="erro"></p>
+        </form>
+    </div>
+    <script src="java_script/login.js"></script>
+</body>
+</html>
